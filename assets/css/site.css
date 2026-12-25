@@ -250,8 +250,11 @@ body { overflow-x: hidden; }
 .shot figcaption { font: 500 14px/1.4 var(--font-sans); color: var(--on-surface-var); display: flex; gap: 10px; align-items: baseline; }
 .shot figcaption .n { font: 400 12px/1 var(--font-mono); color: var(--on-surface-dim); }
 
-.lightbox { width: auto; }
-.lightbox img { max-width: calc(100vw - 32px); max-height: calc(100vh - 32px); width: auto; height: auto; border-radius: var(--radius-md); box-shadow: var(--e3); background: var(--surface); }
+/* A caixa ocupa a janela inteira e a imagem se ajusta dentro dela: cabe em qualquer monitor ou zoom, sem barra de rolagem */
+.lightbox { position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px 76px; border: 0; background: transparent; box-shadow: none; overflow: hidden; }
+.lightbox[open] { display: flex; align-items: center; justify-content: center; }
+.lightbox img { flex: 0 1 auto; min-width: 0; min-height: 0; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: var(--radius-md); box-shadow: var(--e3); background: var(--surface); }
+@media (max-width: 760px), (orientation: portrait) { .lightbox { padding: 76px 16px 16px; } }
 .lightbox__close { position: fixed; top: 16px; right: 16px; }
 
 .next { padding: clamp(64px, 8vw, 112px) 0; border-top: 1px solid var(--outline-faint); background: var(--surface-low); }
