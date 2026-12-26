@@ -100,14 +100,15 @@ const adianta = (no, l) => olha(no, v => { if (v) l.forEach(i => { i.loading = '
   seg(b, v => carta.classList.toggle('vira', v === 'c')); $('input', glb).oninput = e => glb.style.setProperty('--m', e.target.value + '%');
 }
 
-/* ---------- Design system: a mesa que muda de tema */
+/* ---------- Design system: a tela que se desmonta no clique */
 {
-  const no = $('.mesa-ds'), G = { ana: ['Ana', 'Cavaleira', '#F2A65A', 24, 30], bia: ['Bia', 'Maga', '#CDB4FF', 9, 18], caio: ['Caio', 'Arqueiro', '#7CC4F2', 21, 22], orc: ['Orc', 'Inimigo', '#FF7A66', 5, 32] }, ordem = Object.keys(G), tk = $$('.mt', no); let quem = 'ana', vez = 0;
-  const pinta = () => { const [n, p, c, v, m] = G[quem], critico = v / m <= .25; $('.mp-quem', no).style.setProperty('--tom', c); $('.mp-quem b', no).textContent = n; $('.mp-quem span', no).textContent = p;
-    $('.mp-vida p', no).innerHTML = `<span>Vida: ${v === 0 ? 'Caído' : critico ? 'Crítico' : v / m <= .5 ? 'Ferido' : 'Inteiro'}</span><b>${v} / ${m}</b>`; $('.mp-vida', no).classList.toggle('critico', critico); $('.mp-barra', no).style.setProperty('--v', v / m * 100 + '%'); tk.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tk === quem))); };
-  const passa = () => { quem = ordem[vez]; $('.mp-vez', no).textContent = `Vez de ${G[quem][0]}`; pinta(); };
-  tk.forEach(b => { b.onclick = () => { quem = b.dataset.tk; pinta(); }; }); $$('[data-d]', no).forEach(b => { b.onclick = () => { const g = G[quem]; g[3] = Math.max(0, Math.min(g[4], g[3] + 3 * b.dataset.d)); pinta(); }; });
-  $('[data-vez]', no).onclick = () => { vez = (vez + 1) % ordem.length; passa(); }; seg($('[data-temas]', no), v => { no.dataset.tema = v; }); seg($('.trilho-ds', no), () => {}); passa();
+  const no = $('.desm');
+  no.onclick = () => {
+    const abre = no.getAttribute('aria-expanded') !== 'true';
+    no.setAttribute('aria-expanded', String(abre)); no.setAttribute('aria-label', abre ? 'Tela de quem mestra em peças. Montar de novo' : 'Tela de quem mestra. Desmontar em peças');
+    $('[data-t]', no).textContent = abre ? 'Montar de novo' : 'Desmontar a tela'; $('.icon', no).textContent = abre ? 'close_fullscreen' : 'open_with';
+    if (!abre && no.getBoundingClientRect().top < 0) no.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  };
 }
 
 /* ---------- O banco visto por cada papel */
